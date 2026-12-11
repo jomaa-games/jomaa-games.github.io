@@ -31,6 +31,9 @@ CAIRO = ZoneInfo("Africa/Cairo")
 API = "https://api.telegram.org/bot%s/" % TOKEN
 KEY = "hakayat-" + hashlib.sha256(TOKEN.encode("utf-8")).hexdigest()[:32]
 
+# صاحب الصفحة: مفيش حاجة بتتبعت للناس غير لما يوافق هو الأول
+OWNER = (os.environ.get("OWNER_CHAT_ID") or "5958374063").strip()
+
 AR_DIGITS = "٠١٢٣٤٥٦٧٨٩"
 
 
@@ -55,16 +58,16 @@ def api(method, payload=None, timeout=25):
         return {"ok": False, "description": str(error)}
 
 
-def send(chat_id, text):
-    result = api(
-        "sendMessage",
-        {
-            "chat_id": chat_id,
-            "text": text,
-            "parse_mode": "HTML",
-            "disable_web_page_preview": False,
-        },
-    )
+def send(chat_id, text, keyboard=None):
+    payload = {
+        "chat_id": chat_id,
+        "text": text,
+        "parse_mode": "HTML",
+        "disable_web_page_preview": False,
+    }
+    if keyboard:
+        payload["reply_markup"] = keyboard
+    result = api("sendMessage", payload)
     if not result.get("ok"):
         print("send failed for a chat: %s" % result.get("description"))
     return bool(result.get("ok"))
@@ -83,7 +86,14 @@ def _openssl(args, data):
 
 
 def empty_state():
-    return {"offset": 0, "subs": {}, "last_sent": "", "next": 0, "heartbeat": ""}
+    return {
+        "offset": 0,
+        "subs": {},
+        "last_sent": "",
+        "last_asked": "",
+        "next": 0,
+        "heartbeat": "",
+    }
 
 
 def load_state():
@@ -190,20 +200,69 @@ def handle_update(update, state):
         send(chat_id, stories_text())
     elif command in ("/latest", "/new"):
         send(chat_id, latest_text())
+    elif command == "/now" and chat_id == OWNER:
+        item = pick_story(state)
+        if item:
+            text, keyboard = approval_card(item, datetime.now(CAIRO).strftime("%Y-%m-%d"))
+            send(chat_id, text, keyboard)
     elif command and chat_id in state["subs"]:
         send(chat_id, hint_text())
 
 
-def maybe_broadcast(state):
+def pick_story(state):
+    items = stories()
+    if not items:
+        return None
+    return items[state.get("next", 0) % len(items)]
+
+
+def approval_card(item, date):
+    text = "الحكاية الجاهزة النهاردة:\n%s\n%s\n\n%s\n\nتحب أبعتھا للمشتركين؟" % (
+        item["title"],
+        item.get("lesson", ""),
+        item["url"],
+    )
+    keyboard = {
+        "inline_keyboard": [
+            [
+                {"text": "أوافق، ابعتها للكل", "callback_data": "send:" + date},
+                {"text": "مش دلوقتي", "callback_data": "skip:" + date},
+            ]
+        ]
+    }
+    return text, keyboard
+
+
+def ask_owner(state):
+    """بنسأل صاحب الصفحة بس، ومفيش أي رسالة بتتبعت لحد تاني."""
     now = datetime.now(CAIRO)
     today = now.strftime("%Y-%m-%d")
     if now.hour < 17:
         return False
-    if state.get("last_sent") == today:
+    if state.get("last_asked") == today or state.get("last_sent") == today:
         return False
+    item = pick_story(state)
+    if not item:
+        return False
+    text, keyboard = approval_card(item, today)
+    if not send(OWNER, text, keyboard):
+        return False
+    state["last_asked"] = today
+    print("approval asked")
+    return True
+
+
+def publish(state, date):
+    """بتبعت للمشتركين بس بعد موافقة صاحب الصفحة."""
+    if date != datetime.now(CAIRO).strftime("%Y-%m-%d"):
+        return "قديمة"
+    if state.get("last_sent") == date:
+        return "اتبعتت قبل كده"
     items = stories()
-    if not items or not state["subs"]:
-        return False
+    if not items:
+        return "مفيش حكايات"
+    if not state["subs"]:
+        return "مفيش مشتركين"
     item = items[state.get("next", 0) % len(items)]
     text = "حكاية النهاردة:\n%s\n%s\n\n%s" % (
         item["title"],
@@ -215,12 +274,51 @@ def maybe_broadcast(state):
         if send(chat_id, text):
             sent += 1
         else:
-            state["subs"].pop(chat_id, None)  # blocked the bot or chat is gone
+            state["subs"].pop(chat_id, None)
         time.sleep(0.06)
-    state["last_sent"] = today
+    state["last_sent"] = date
     state["next"] = (state.get("next", 0) + 1) % len(items)
-    print("broadcast sent to %s chat(s)" % ar(sent))
-    return True
+    print("published to %s chat(s)" % ar(sent))
+    return "اتبعتت لـ %s" % ar(sent)
+
+
+def handle_callback(callback, state):
+    data = callback.get("data") or ""
+    message = callback.get("message") or {}
+    chat = message.get("chat") or {}
+    chat_id = str(chat.get("id", ""))
+    if chat_id != OWNER:
+        api(
+            "answerCallbackQuery",
+            {"callback_query_id": callback.get("id"), "text": "الأمر ده لصاحب الصفحة بس."},
+        )
+        return
+    action, _, date = data.partition(":")
+    if action == "send":
+        result = publish(state, date)
+        api("answerCallbackQuery", {"callback_query_id": callback.get("id"), "text": result})
+        api(
+            "editMessageReplyMarkup",
+            {
+                "chat_id": chat_id,
+                "message_id": message.get("message_id"),
+                "reply_markup": {"inline_keyboard": []},
+            },
+        )
+        api("sendMessage", {"chat_id": chat_id, "text": "تمام. النتيجة: %s" % result})
+    elif action == "skip":
+        api(
+            "answerCallbackQuery",
+            {"callback_query_id": callback.get("id"), "text": "تمام، مش هنبعت حاجة."},
+        )
+        api(
+            "editMessageReplyMarkup",
+            {
+                "chat_id": chat_id,
+                "message_id": message.get("message_id"),
+                "reply_markup": {"inline_keyboard": []},
+            },
+        )
 
 
 def write_status(state, username, ok):
@@ -253,20 +351,27 @@ def main():
     changed = False
     updates = api(
         "getUpdates",
-        {"offset": state.get("offset", 0), "timeout": 0, "allowed_updates": ["message"]},
+        {
+            "offset": state.get("offset", 0),
+            "timeout": 0,
+            "allowed_updates": ["message", "callback_query"],
+        },
     )
     if updates.get("ok"):
         for update in updates.get("result", []):
             state["offset"] = update.get("update_id", 0) + 1
             changed = True
             try:
-                handle_update(update, state)
+                if update.get("callback_query"):
+                    handle_callback(update["callback_query"], state)
+                else:
+                    handle_update(update, state)
             except Exception as error:
                 print("update failed: %s" % error)
     else:
         print("getUpdates failed: %s" % updates.get("description"))
 
-    if maybe_broadcast(state):
+    if ask_owner(state):
         changed = True
 
     today = datetime.now(CAIRO).strftime("%Y-%m-%d")
