@@ -187,7 +187,7 @@ def handle_update(update, state):
         send(chat_id, stories_text())
     elif command in ("/latest", "/new"):
         send(chat_id, latest_text())
-    elif command:
+    elif command and chat_id in state["subs"]:
         send(chat_id, hint_text())
 
 
