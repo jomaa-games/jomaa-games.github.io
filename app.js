@@ -410,9 +410,8 @@
             '<div>' +
             '<a class="back" href="#/games">رجوع للألعاب</a>' +
             '<section class="section" style="margin-top:6px">' +
-            '<p class="section-label">لعبة</p>' +
             '<h2 class="section-title">لعبة الذاكرة</h2>' +
-            '<p>افتح كرتين وطابق شخصيات حكايات أطفال. مفيش وقت ومفيش خسارة، خلّص الست شخصيات وربحت.</p>' +
+            '<p class="game-hint">افتح كرتين وطابق الشخصيات. مفيش وقت ومفيش خسارة.</p>' +
             '<div class="game">' +
             '<div class="game-status"><span id="found">لقيته ٠ من ٦</span><span id="tries">محاولات ٠</span></div>' +
             '<div class="game-grid" id="grid"></div>' +
@@ -531,9 +530,8 @@
             '<div>' +
             '<a class="back" href="#/games">رجوع للألعاب</a>' +
             '<section class="section" style="margin-top:6px">' +
-            '<p class="section-label">لعبة</p>' +
             '<h2 class="section-title">فرقعة البالونات</h2>' +
-            '<p>البالونات بتطلع في السما، دوس عليها تفقعها. البالونة الدهبية بتدي تلات نقط. تلات مراحل، ومفيش خسارة.</p>' +
+            '<p class="game-hint">دوس على البالونات وهي طايرة. الدهبية بتدي تلات نقط.</p>' +
             '<div class="balloon-host" id="balloon-host"></div>' +
             '</section>' +
             '</div>'
@@ -590,7 +588,7 @@
         }
 
         tabs.hidden = false;
-        topbar.style.display = '';
+        topbar.style.display = parts[0] === 'games' && parts[1] ? 'none' : '';
 
         if (parts[0] === 'home') {
             node = html(homeScreen());
