@@ -5,7 +5,7 @@
     const GOAL = 18;
     const ROUND_MS = 45000;
 
-    window.mountRunnerGame = function mountRunnerGame(root, heroSrc) {
+    window.mountRunnerGame = function mountRunnerGame(root, heroSrc, spriteSrc) {
         root.innerHTML = '';
 
         const wrap = document.createElement('div');
@@ -32,10 +32,19 @@
         lanes.className = 'runner-lanes';
         const player = document.createElement('div');
         player.className = 'runner-player';
-        const hero = document.createElement('img');
-        hero.className = 'runner-hero';
-        hero.src = heroSrc;
-        hero.alt = 'زيزو';
+        let hero;
+        if (spriteSrc) {
+            hero = document.createElement('div');
+            hero.className = 'runner-hero is-sprite';
+            hero.style.backgroundImage = 'url("' + spriteSrc + '")';
+            hero.setAttribute('role', 'img');
+            hero.setAttribute('aria-label', 'زيزو بيجري');
+        } else {
+            hero = document.createElement('img');
+            hero.className = 'runner-hero';
+            hero.src = heroSrc;
+            hero.alt = 'زيزو';
+        }
         const dust = document.createElement('span');
         dust.className = 'runner-dust';
         player.append(hero, dust);
@@ -95,10 +104,11 @@
         let stageW = stage.clientWidth || 320;
         let stageH = stage.clientHeight || 460;
 
+        const PLAYER_W = 96;
         const laneX = (lane) => {
             const step = stageW / 3;
-            const raw = step / 2 + step * (lane + 1) - 34;
-            return Math.max(0, Math.min(Math.max(0, stageW - 68), raw));
+            const raw = step / 2 + step * (lane + 1) - PLAYER_W / 2;
+            return Math.max(0, Math.min(Math.max(0, stageW - PLAYER_W), raw));
         };
 
         const measure = () => {

@@ -556,7 +556,7 @@
             '</div>'
         );
         const host = node.querySelector('#runner-host');
-        const stop = window.mountRunnerGame(host, 'photos/zizo.jpg');
+        const stop = window.mountRunnerGame(host, 'photos/zizo.jpg', 'photos/zizo-run.png');
         node.__cleanup = () => {
             if (typeof stop === 'function') stop();
         };

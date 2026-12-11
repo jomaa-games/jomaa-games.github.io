@@ -680,9 +680,9 @@ p { line-height: 1.85; }
 .runner-player {
     position: absolute;
     left: 0;
-    bottom: 34px;
-    width: 68px;
-    height: 68px;
+    bottom: 26px;
+    width: 96px;
+    height: 96px;
     will-change: transform;
     pointer-events: none;
 }
@@ -698,13 +698,31 @@ p { line-height: 1.85; }
     box-shadow: 0 8px 16px rgba(43, 39, 69, 0.22);
 }
 
+.runner-hero.is-sprite {
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-size: 300% 100%;
+    background-position: 0% 100%;
+    box-shadow: none;
+    filter: drop-shadow(0 6px 6px rgba(43, 39, 69, 0.25));
+    animation: runner-cycle 0.36s linear infinite;
+}
+
+@keyframes runner-cycle {
+    0%, 30% { background-position-x: 0%; }
+    33%, 63% { background-position-x: 50%; }
+    66%, 100% { background-position-x: 100%; }
+}
+
 .runner-dust {
     position: absolute;
     left: 50%;
-    bottom: -6px;
-    width: 46px;
+    bottom: -4px;
+    width: 54px;
     height: 12px;
-    margin-inline-start: -23px;
+    margin-inline-start: -27px;
     border-radius: 50%;
     background: rgba(220, 199, 154, 0.85);
     animation: runner-dust 0.6s ease-out infinite;
