@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe0a4"/><stop offset="1" stop-color="#b2cd86"/>
+    </linearGradient>
+    <linearGradient id="tree" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9cc47c"/><stop offset="1" stop-color="#77a862"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 148 Q110 116 220 138 T440 130 T660 142 T800 132 L800 220 L0 220 Z" fill="url(#hill)"/>
+  <g fill="url(#tree)">
+    <circle cx="40" cy="132" r="34"/><circle cx="96" cy="140" r="26"/>
+    <circle cx="170" cy="126" r="38"/><circle cx="236" cy="138" r="28"/>
+    <circle cx="306" cy="130" r="36"/><circle cx="372" cy="142" r="24"/>
+    <circle cx="440" cy="128" r="38"/><circle cx="508" cy="140" r="26"/>
+    <circle cx="578" cy="130" r="34"/><circle cx="646" cy="142" r="24"/>
+    <circle cx="712" cy="128" r="36"/><circle cx="776" cy="138" r="30"/>
+    <rect x="0" y="150" width="800" height="70"/>
+  </g>
+  <g fill="#6f9f5c" opacity="0.55">
+    <circle cx="40" cy="150" r="22"/><circle cx="306" cy="148" r="22"/><circle cx="440" cy="146" r="22"/><circle cx="712" cy="146" r="22"/>
+  </g>
+</svg>

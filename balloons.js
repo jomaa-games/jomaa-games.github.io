@@ -94,7 +94,7 @@
             const gold = Math.random() < 0.18;
             const el = document.createElement('button');
             el.type = 'button';
-            el.className = 'balloon' + (gold ? ' is-gold' : '');
+            el.className = 'balloon shape-' + (1 + Math.floor(Math.random() * 3)) + (gold ? ' is-gold' : '');
             el.setAttribute('aria-label', 'بالونة');
             const body = document.createElement('span');
             body.className = 'balloon-body';
@@ -150,7 +150,27 @@
             balloon.alive = false;
             const rect = balloon.el.getBoundingClientRect();
             const stageRect = stage.getBoundingClientRect();
-            burst(rect.left - stageRect.left + rect.width / 2, rect.top - stageRect.top + rect.height / 2, balloon.gold ? '#e9b44c' : '#ffffff');
+            const cx = rect.left - stageRect.left + rect.width / 2;
+            const cy = rect.top - stageRect.top + rect.height / 2;
+            burst(cx, cy, balloon.gold ? '#f2c14e' : '#ffffff');
+            if (window.SFX) window.SFX.pop();
+            const ring = document.createElement('span');
+            ring.className = 'balloon-ring';
+            ring.style.left = cx + 'px';
+            ring.style.top = cy + 'px';
+            stage.append(ring);
+            window.setTimeout(() => ring.remove(), 480);
+            for (let i = 0; i < 6; i += 1) {
+                const spark = document.createElement('span');
+                spark.className = 'balloon-spark';
+                spark.style.left = cx + 'px';
+                spark.style.top = cy + 'px';
+                const a = (Math.PI * 2 * i) / 6 + Math.random();
+                spark.style.setProperty('--sx', Math.cos(a) * (26 + Math.random() * 22) + 'px');
+                spark.style.setProperty('--sy', Math.sin(a) * (26 + Math.random() * 22) + 'px');
+                stage.append(spark);
+                window.setTimeout(() => spark.remove(), 580);
+            }
             const plus = document.createElement('span');
             plus.className = 'balloon-plus';
             plus.textContent = '+' + ar(balloon.gold ? 3 : 1);

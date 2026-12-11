@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 120" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8cc463"/><stop offset="0.5" stop-color="#74b055"/><stop offset="1" stop-color="#599345"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="120" fill="url(#grass)"/>
+  <g stroke="#4d8438" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.85">
+    <path d="M20 120 q4 -26 -6 -40"/><path d="M34 120 q6 -22 16 -34"/>
+    <path d="M120 120 q-4 -24 6 -38"/><path d="M136 120 q8 -20 18 -30"/>
+    <path d="M220 120 q4 -26 -6 -40"/><path d="M238 120 q6 -22 16 -34"/>
+    <path d="M320 120 q-4 -24 6 -38"/><path d="M338 120 q8 -20 18 -30"/>
+    <path d="M420 120 q4 -26 -6 -40"/><path d="M438 120 q6 -22 16 -34"/>
+    <path d="M520 120 q-4 -24 6 -38"/><path d="M538 120 q8 -20 18 -30"/>
+    <path d="M620 120 q4 -26 -6 -40"/><path d="M638 120 q6 -22 16 -34"/>
+    <path d="M720 120 q-4 -24 6 -38"/><path d="M738 120 q8 -20 18 -30"/>
+  </g>
+  <g>
+    <circle cx="76" cy="86" r="7" fill="#fffdf5"/><circle cx="76" cy="86" r="3" fill="#f2c14e"/>
+    <circle cx="276" cy="96" r="6" fill="#fffdf5"/><circle cx="276" cy="96" r="2.6" fill="#f2c14e"/>
+    <circle cx="476" cy="88" r="7" fill="#fffdf5"/><circle cx="476" cy="88" r="3" fill="#f2c14e"/>
+    <circle cx="676" cy="98" r="6" fill="#fffdf5"/><circle cx="676" cy="98" r="2.6" fill="#f2c14e"/>
+  </g>
+</svg>

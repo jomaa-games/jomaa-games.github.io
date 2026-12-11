@@ -26,6 +26,10 @@
         sky.className = 'runner-sky';
         const sun = document.createElement('div');
         sun.className = 'runner-sun';
+        const farLayer = document.createElement('div');
+        farLayer.className = 'runner-far';
+        const midLayer = document.createElement('div');
+        midLayer.className = 'runner-mid';
         const ground = document.createElement('div');
         ground.className = 'runner-ground';
         const lanes = document.createElement('div');
@@ -72,7 +76,7 @@
         again.textContent = 'العب تاني';
         endBox.append(endHero, endTitle, endStars, endLine, again);
 
-        stage.append(sky, sun, ground, lanes, player, banner, endBox);
+        stage.append(sky, sun, farLayer, midLayer, ground, lanes, player, banner, endBox);
 
         const hint = document.createElement('p');
         hint.className = 'runner-hint';
@@ -190,6 +194,7 @@
             endStars.textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
             endLine.textContent = 'جمعت ' + ar(state.score) + ' نقطة.';
             endBox.hidden = false;
+            if (window.SFX) window.SFX.win();
             updateHud();
         };
 
@@ -217,6 +222,7 @@
         const crash = () => {
             if (state.finished || !state.running) return;
             banner.textContent = 'خبطنا! بنلف ونكمل';
+            if (window.SFX) window.SFX.crash();
             banner.classList.add('is-shown');
             state.running = false;
             window.setTimeout(() => {
@@ -269,6 +275,7 @@
                             item.alive = false;
                             item.el.remove();
                             state.score += item.points;
+                            if (window.SFX) window.SFX.coin();
                             updateHud();
                         } else if (!passed) {
                             item.hit = true;

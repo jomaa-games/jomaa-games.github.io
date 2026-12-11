@@ -492,6 +492,7 @@
                     open = [];
                     render();
                     paint();
+                    if (window.SFX) window.SFX.match();
                     if (matched.length === PAIRS) win();
                 }, 480));
                 return;

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" preserveAspectRatio="none">
+  <defs>
+    <pattern id="picket" width="30" height="112" patternUnits="userSpaceOnUse">
+      <path d="M2 14 L11 2 L20 14 L20 112 L2 112 Z" fill="#cf9f6d"/>
+      <path d="M2 14 L11 2 L11 112 L2 112 Z" fill="#dcae7c"/>
+    </pattern>
+    <linearGradient id="bush" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#78b45c"/><stop offset="1" stop-color="#4b8b45"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff2c4"/><stop offset="1" stop-color="#ffc766" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g>
+    <rect x="0" y="104" width="800" height="112" fill="url(#picket)"/>
+    <rect x="0" y="132" width="800" height="9" fill="#b3855a" opacity="0.9"/>
+    <rect x="0" y="186" width="800" height="9" fill="#b3855a" opacity="0.9"/>
+  </g>
+  <g fill="url(#bush)">
+    <path d="M-30 232 q30 -70 78 -54 q26 -46 74 -22 q34 -30 66 6 q40 -8 56 34 q40 2 44 42 L-30 240 Z"/>
+    <path d="M330 236 q28 -66 74 -50 q26 -44 72 -20 q32 -28 62 8 q38 -6 54 32 q38 4 42 40 L330 244 Z" transform="translate(0,0)"/>
+  </g>
+  <g fill="#e2584d">
+    <circle cx="58" cy="196" r="6"/><circle cx="86" cy="212" r="5"/><circle cx="40" cy="214" r="5"/>
+    <circle cx="404" cy="200" r="6"/><circle cx="432" cy="216" r="5"/><circle cx="380" cy="218" r="5"/>
+    <circle cx="700" cy="204" r="6"/><circle cx="726" cy="220" r="5"/>
+  </g>
+  <g>
+    <circle cx="150" cy="86" r="46" fill="url(#lamp)" opacity="0.75"/>
+    <rect x="146" y="52" width="8" height="26" fill="#8a5a34"/>
+    <rect x="138" y="76" width="24" height="26" rx="5" fill="#ffd98a" stroke="#8a5a34" stroke-width="3"/>
+    <circle cx="612" cy="80" r="42" fill="url(#lamp)" opacity="0.6"/>
+    <rect x="608" y="48" width="8" height="24" fill="#8a5a34"/>
+    <rect x="600" y="70" width="24" height="24" rx="5" fill="#ffd98a" stroke="#8a5a34" stroke-width="3"/>
+  </g>
+</svg>
