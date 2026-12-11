@@ -1,0 +1,32 @@
+{
+  "stories": [
+    {
+      "id": "halawiyat",
+      "title": "محل الحلويات",
+      "lesson": "الصبر مفتاح الفرج.",
+      "date": "2026-12-07",
+      "url": "https://www.facebook.com/reel/1710299947241388"
+    },
+    {
+      "id": "sedq",
+      "title": "قصة الصدق",
+      "lesson": "الصدق بيريّح.",
+      "date": "2026-12-08",
+      "url": "https://www.facebook.com/reel/1866801035173086"
+    },
+    {
+      "id": "batbout",
+      "title": "بطبوط وصاحب النهر",
+      "lesson": "متحكمش على حد من شكله.",
+      "date": "2026-12-10",
+      "url": "https://www.facebook.com/reel/1162353963107439"
+    },
+    {
+      "id": "salma",
+      "title": "نظارة ست سلمى",
+      "lesson": "ساعد الكبار، واسأل قبل ما تساعد.",
+      "date": "2026-12-10",
+      "url": "https://www.facebook.com/reel/1900329274545732"
+    }
+  ]
+}
