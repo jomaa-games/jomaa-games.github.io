@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ألعاب جمعة</title>
+<meta name="description" content="ألعاب وحكايات أطفال من صفحة حكايات أطفال. قصة جديدة كل يوم الساعة ٥ العصر.">
+<meta name="theme-color" content="#2b2745">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ألعاب جمعة">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell">
+    <header class="topbar" id="topbar">
+        <div>
+            <h1 class="topbar-title">ألعاب جمعة</h1>
+            <p class="topbar-intro">ألعاب وحكايات أطفال من صفحة «حكايات أطفال»، وكل حكاية ليها معنى جميل. قصة جديدة كل يوم الساعة ٥ العصر.</p>
+        </div>
+    </header>
+    <nav class="tabs" id="tabs" aria-label="صفحات التطبيق" hidden>
+        <a href="#/home" data-route="home">الرئيسية</a>
+        <a href="#/library" data-route="library">الحكايات</a>
+        <a href="#/games" data-route="games">ألعاب</a>
+        <a href="#/about" data-route="about">عن التطبيق</a>
+    </nav>
+    <main id="view"></main>
+    <footer class="closing">
+        ألعاب جمعة، من صفحة «حكايات أطفال» للأطفال من ٣ لـ ١٠ سنين.
+        <a href="https://www.facebook.com/61597051931823" target="_blank" rel="noopener">الصفحة على فيسبوك</a>
+    </footer>
+</div>
+<script src="balloons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
