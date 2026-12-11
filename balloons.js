@@ -113,6 +113,8 @@
                 gold,
                 alive: true,
             };
+            el.style.left = '0px';
+            el.style.top = '0px';
             el.style.transform = 'translate(' + balloon.x + 'px, ' + balloon.y + 'px)';
             el.addEventListener('pointerdown', (event) => {
                 event.stopPropagation();
