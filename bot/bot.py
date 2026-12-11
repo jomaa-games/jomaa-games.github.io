@@ -11,6 +11,7 @@
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -23,7 +24,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STATE_FILE = os.path.join(HERE, "state.enc")
 STATUS_FILE = os.path.join(HERE, "status.json")
 STORIES_FILE = os.path.join(HERE, "stories.json")
-TOKEN = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip()
+# A token pasted from a screenshot or a wrapped line can carry a stray space or
+# line break inside it. Telegram tokens never contain whitespace, so drop it all.
+TOKEN = re.sub(r"\s+", "", os.environ.get("TELEGRAM_BOT_TOKEN") or "")
 CAIRO = ZoneInfo("Africa/Cairo")
 API = "https://api.telegram.org/bot%s/" % TOKEN
 KEY = "hakayat-" + hashlib.sha256(TOKEN.encode("utf-8")).hexdigest()[:32]
@@ -237,6 +240,7 @@ def main():
     if not TOKEN:
         print("TELEGRAM_BOT_TOKEN is not set: add it as a repository secret.")
         return 0
+    print("token length: %s" % len(TOKEN))
     me = api("getMe")
     username = ""
     if me.get("ok"):
