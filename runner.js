@@ -97,13 +97,19 @@
 
         const laneX = (lane) => {
             const step = stageW / 3;
-            return step / 2 + step * (lane + 1) - 34;
+            const raw = step / 2 + step * (lane + 1) - 34;
+            return Math.max(0, Math.min(Math.max(0, stageW - 68), raw));
         };
 
         const measure = () => {
-            stageW = stage.clientWidth || stageW;
-            stageH = stage.clientHeight || stageH;
+            const w = stage.clientWidth;
+            const h = stage.clientHeight;
+            if (w) stageW = w;
+            if (h) stageH = h;
+            state.x = laneX(state.targetLane);
         };
+
+        let resizeObserver = null;
 
         const updateHud = () => {
             scorePill.textContent = 'نقاط ' + ar(state.score);
@@ -340,7 +346,12 @@
         stage.tabIndex = 0;
         again.addEventListener('click', reset);
         window.addEventListener('resize', measure);
+        if (typeof ResizeObserver === 'function') {
+            resizeObserver = new ResizeObserver(() => measure());
+            resizeObserver.observe(stage);
+        }
 
+        measure();
         state.x = laneX(0);
         updateHud();
         placePlayer();
@@ -350,6 +361,7 @@
             stopped = true;
             window.cancelAnimationFrame(raf);
             window.removeEventListener('resize', measure);
+            if (resizeObserver) resizeObserver.disconnect();
             stage.removeEventListener('touchstart', onDown);
             stage.removeEventListener('touchend', onUp);
             stage.removeEventListener('touchcancel', onCancel);
