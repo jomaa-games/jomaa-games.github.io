@@ -214,10 +214,11 @@ def handle_update(update, state):
 
 
 def pick_story(state):
+    """أحدث حلقة في اللستة، لأن المطلوب حلقة اليوم مش حلقة عشوائية."""
     items = stories()
     if not items:
         return None
-    return items[state.get("next", 0) % len(items)]
+    return sorted(items, key=lambda item: item.get("date", ""))[-1]
 
 
 def approval_card(item, date):
@@ -267,7 +268,7 @@ def publish(state, date):
         return "مفيش حكايات"
     if not state["subs"]:
         return "مفيش مشتركين"
-    item = items[state.get("next", 0) % len(items)]
+    item = sorted(items, key=lambda entry: entry.get("date", ""))[-1]
     text = "حكاية النهاردة:\n%s\n%s\n\n%s" % (
         item["title"],
         item.get("lesson", ""),
@@ -281,7 +282,6 @@ def publish(state, date):
             state["subs"].pop(chat_id, None)
         time.sleep(0.06)
     state["last_sent"] = date
-    state["next"] = (state.get("next", 0) + 1) % len(items)
     print("published to %s chat(s)" % ar(sent))
     return "اتبعتت لـ %s" % ar(sent)
 
