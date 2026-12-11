@@ -1,10 +1,11 @@
-const CACHE = 'jomaa-games-v5';
+const CACHE = 'jomaa-games-v7';
 const ASSETS = [
   './',
   './index.html',
   './app.css',
   './app.js',
   './balloons.js',
+  './runner.js',
   './manifest.webmanifest',
   './photos/zizo.jpg',
   './photos/flafelo.jpg',

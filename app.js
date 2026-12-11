@@ -544,6 +544,25 @@
         return node;
     }
 
+    function runnerScreen() {
+        const node = html(
+            '<div>' +
+            '<a class="back" href="#/games">رجوع للألعاب</a>' +
+            '<section class="section" style="margin-top:6px">' +
+            '<h2 class="section-title">جري زيزو</h2>' +
+            '<p class="game-hint">زيزو بيجري وبيجمع النجوم والمانجا. اسحب يمين وشمال، لفوق تنط، ولتحت تنزل.</p>' +
+            '<div class="runner-host" id="runner-host"></div>' +
+            '</section>' +
+            '</div>'
+        );
+        const host = node.querySelector('#runner-host');
+        const stop = window.mountRunnerGame(host, 'photos/zizo.jpg');
+        node.__cleanup = () => {
+            if (typeof stop === 'function') stop();
+        };
+        return node;
+    }
+
     const games = [
         {
             id: 'memory',
@@ -560,6 +579,14 @@
             photo: 'photos/flafelo.jpg',
             alt: 'فلافلو',
             screen: balloonScreen,
+        },
+        {
+            id: 'runner',
+            title: 'جري زيزو',
+            line: 'اجري واجمع النجوم والمانجا',
+            photo: 'photos/zizo.jpg',
+            alt: 'زيزو',
+            screen: runnerScreen,
         },
     ];
 
