@@ -24,9 +24,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STATE_FILE = os.path.join(HERE, "state.enc")
 STATUS_FILE = os.path.join(HERE, "status.json")
 STORIES_FILE = os.path.join(HERE, "stories.json")
-# A token pasted from a screenshot or a wrapped line can carry a stray space or
-# line break inside it. Telegram tokens never contain whitespace, so drop it all.
-TOKEN = re.sub(r"\s+", "", os.environ.get("TELEGRAM_BOT_TOKEN") or "")
+# The secret can arrive as the whole BotFather message, a wrapped line, or with a
+# stray space. Telegram tokens look like 1234567890:AA... so take that shape out of
+# whatever was pasted; fall back to dropping whitespace.
+RAW_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN") or ""
+_match = re.search(r"(\d{6,12}:[A-Za-z0-9_-]{30,})", RAW_TOKEN)
+TOKEN = _match.group(1) if _match else re.sub(r"\s+", "", RAW_TOKEN)
 CAIRO = ZoneInfo("Africa/Cairo")
 API = "https://api.telegram.org/bot%s/" % TOKEN
 KEY = "hakayat-" + hashlib.sha256(TOKEN.encode("utf-8")).hexdigest()[:32]
@@ -80,7 +83,8 @@ def _openssl(args, data):
     ] + args
     result = subprocess.run(command, input=data, capture_output=True)
     if result.returncode != 0:
-        print("openssl failed: %s" % result.stderr.decode("utf-8", "ignore")[:200])
+        if "-d" not in args:
+            print("openssl failed: %s" % result.stderr.decode("utf-8", "ignore")[:200])
         return None
     return result.stdout
 
