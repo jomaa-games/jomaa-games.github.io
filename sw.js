@@ -1,4 +1,4 @@
-const CACHE = 'jomaa-games-v2';
+const CACHE = 'jomaa-games-v3';
 const ASSETS = [
   './',
   './index.html',

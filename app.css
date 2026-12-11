@@ -462,6 +462,8 @@ p { line-height: 1.85; }
 
 .balloon {
     position: absolute;
+    left: 0;
+    top: 0;
     width: 62px;
     height: 76px;
     border: 0;
