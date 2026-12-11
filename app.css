@@ -640,6 +640,9 @@ p { line-height: 1.85; }
     -webkit-user-select: none;
 }
 
+.runner-stage:focus { outline: none; }
+.runner-stage:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
 .runner-sky { position: absolute; inset: 0; }
 
 .runner-sun {
