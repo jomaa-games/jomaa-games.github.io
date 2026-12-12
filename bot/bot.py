@@ -383,11 +383,14 @@ def main():
         state["heartbeat"] = today  # keeps the scheduled workflow from expiring
         changed = True
 
-    if changed and save_state(state):
-        write_status(state, username, bool(me.get("ok")))
+    if changed:
+        save_state(state)
         print("state saved")
     else:
         print("no change")
+    # status.json is written every run, so its timestamp proves the bot is alive
+    # even on a run where nothing else changed.
+    write_status(state, username, bool(me.get("ok")))
     print("subscribers: %s" % ar(len(state["subs"])))
     return 0
 

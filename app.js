@@ -93,9 +93,10 @@
         { name: 'روهروه', note: 'أرنب بيضة', photo: 'photos/rohroh.jpg' },
     ];
 
-    const today = stories[0];
     const published = stories.filter((story) => story.href);
-    const upcoming = stories.filter((story) => !story.href && story.id !== today.id);
+    const pending = stories.filter((story) => !story.href);
+    const today = pending[0] || stories[0];
+    const upcoming = pending.filter((story) => story.id !== today.id);
 
     const view = document.getElementById('view');
     const tabs = document.getElementById('tabs');
@@ -217,11 +218,13 @@
             '<h2 class="section-title">الحكايات اللي نزلت</h2>' +
             '<div class="list">' + published.map(storyCard).join('') + '</div>' +
             '</section>' +
-            '<section class="section">' +
-            '<p class="section-label">بعد شوية</p>' +
-            '<h2 class="section-title">لسه هتنزل</h2>' +
-            '<div class="list">' + [today].concat(upcoming).map(storyCard).join('') + '</div>' +
-            '</section>'
+            (pending.length
+                ? '<section class="section">' +
+                  '<p class="section-label">بعد شوية</p>' +
+                  '<h2 class="section-title">لسه هتنزل</h2>' +
+                  '<div class="list">' + pending.map(storyCard).join('') + '</div>' +
+                  '</section>'
+                : '')
         );
     }
 
